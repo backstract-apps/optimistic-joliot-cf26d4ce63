@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: optimistic-joliot-cf26d4ce63-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-central-1-backstractelb-3112d6-coll-74d9607f04ef4ef09ffcbec050af05aa
+      backendRefs:
+        - name: optimistic-joliot-cf26d4ce63-srv
+          port: 80
